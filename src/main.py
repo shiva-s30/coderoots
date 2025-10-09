@@ -7,13 +7,13 @@ from config.path import TEST_DIR_PATH, REPORT_DIR_PATH
 
 module_file_path = pl.Path(TEST_DIR_PATH, "1.py")
 
-class TreeGenerator:
-  def __init__(self, **kwargs):
+class ObjectNodeTracer:
+  def __init__(self, **kwargs) -> None:
     pass
 
   def is_name_target(self, target):
     return isinstance(target, ast.Name)
-    
+
   def is_self_attribute_target(self, target):
     return isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self"
 
@@ -53,7 +53,6 @@ class TreeGenerator:
       elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
         if hasattr(node, "body") and node.body:
           self.collect_assignments_in_nodes(node.body, attributes_out, vars_out)
-
 
   def parse_file_to_schema(self, path):
     with open(path, "r") as f:
@@ -129,7 +128,19 @@ class TreeGenerator:
     }
     return schema
 
-schema = TreeGenerator().parse_file_to_schema(module_file_path)
+class SchemaParser:
+  def __init__(self) -> None:
+    pass
+
+  def parse_schema(self):
+    # import and parse the template schema from the schema.json
+    pass
+  
+  def generate_report(self):
+    # generate report using the provided schema
+    pass
+
+schema = ObjectNodeTracer().parse_file_to_schema(module_file_path)
 out_path = pl.Path(REPORT_DIR_PATH, "test_schema.json")
 with open(out_path, "w") as f:
   json.dump(schema, f, indent=2)
