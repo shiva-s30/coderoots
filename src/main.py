@@ -4,6 +4,7 @@ import os
 import pathlib as pl
 
 from config.path import TEST_DIR_PATH, REPORT_DIR_PATH
+from config.schema import Report
 
 module_file_path = pl.Path(TEST_DIR_PATH, "1.py")
 
@@ -129,20 +130,26 @@ class ObjectNodeTracer:
     return schema
 
 class SchemaParser:
-  def __init__(self) -> None:
-    pass
+  def __init__(self, schema: dict) -> None:
+    self.schema = schema
+    self.__validated_model = None
 
-  def parse_schema(self):
-    # import and parse the template schema from the schema.json
-    pass
-  
-  def generate_report(self):
-    # generate report using the provided schema
-    pass
+  @property
+  def validated_model(self):
+    try:
+      self.__validated_model = Report.model_validate(self.schema)
+    except Exception as ex:
+      print(ex)
+    return self.__validated_model
 
-schema = ObjectNodeTracer().parse_file_to_schema(module_file_path)
-out_path = pl.Path(REPORT_DIR_PATH, "test_schema.json")
-with open(out_path, "w") as f:
-  json.dump(schema, f, indent=2)
+if __name__ == "__main__":
+  schema = ObjectNodeTracer().parse_file_to_schema(module_file_path)
+  sp = SchemaParser(schema)
+  sp.validated_model
 
-print(json.dumps(schema, indent=2))
+  out_path = pl.Path(REPORT_DIR_PATH, "test_schema.json")
+  with open(out_path, "w") as f:
+    json.dump(schema, f, indent=2)
+
+  print(json.dumps(schema, indent=2))
+

@@ -1,5 +1,5 @@
 from typing import Dict, List
-from pydantic import BaseModel
+from pydantic import BaseModel, RootModel
 
 class Function(BaseModel):
   vars: List[str]
@@ -21,5 +21,5 @@ class Module(BaseModel):
   imports: List[str]
   objects: Object
 
-class Report(BaseModel):
-  __root__ : Dict[str, Module]
+class Report(RootModel[Dict[str, Module]]):
+  pass
