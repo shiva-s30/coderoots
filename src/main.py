@@ -1,24 +1,30 @@
 import ast
 import json
-import os
 import pathlib as pl
 
 from config.path import TEST_DIR_PATH, REPORT_DIR_PATH
 from config.schema import Report
 
-module_file_path = pl.Path(TEST_DIR_PATH, "1.py")
-
 class ObjectNodeTracer:
-  def __init__(self, **kwargs) -> None:
-    pass
+  def __init__(self, path) -> None:
+    self.path = path
+    self.module_report = {
+      "imports": [],
+      "objects": {
+        "vars": [],
+        "functions": {},
+        "classes": {},
+      }
+    }
+    self._module_name = self.path.name.strip(".py")
 
-  def is_name_target(self, target):
+  def is_name_target(self, target) -> bool:
     return isinstance(target, ast.Name)
 
-  def is_self_attribute_target(self, target):
+  def is_self_attribute_target(self, target) -> bool:
     return isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self"
 
-  def collect_assignments_in_nodes(self, nodes, attributes_out, vars_out):
+  def collect_assignments_in_nodes(self, nodes, attributes_out, vars_out) -> None:
     """Walk AST nodes (preserving order) and record assignments."""
     for node in nodes:
       if isinstance(node, ast.Assign):
@@ -55,28 +61,22 @@ class ObjectNodeTracer:
         if hasattr(node, "body") and node.body:
           self.collect_assignments_in_nodes(node.body, attributes_out, vars_out)
 
-  def parse_file_to_schema(self, path):
-    with open(path, "r") as f:
+  def generate_report(self):
+    with open(self.path, "r") as f:
       src = f.read()
-    tree = ast.parse(src, filename=path)
-
-    module = os.path.basename(path).rsplit(".", 1)[0]
-    imports = []
-    top_level_vars = []
-    functions = {}
-    classes = {}
+    tree = ast.parse(src, filename=self.path)
 
     for node in tree.body:
       if isinstance(node, ast.Import):
         for alias in node.names:
-          imports.append(alias.name)
+          self.module_report["imports"].append(alias.name)
       elif isinstance(node, ast.ImportFrom):
         module_name = node.module if node.module is not None else ""
         for alias in node.names:
           if module_name:
-            imports.append(f"{module_name}.{alias.name}")
+            self.module_report["imports"].append(f"{module_name}.{alias.name}")
           else:
-            imports.append(alias.name)
+            self.module_report["imports"].append(alias.name)
       elif isinstance(node, (ast.Assign, ast.AnnAssign)):
         if isinstance(node, ast.Assign):
           targets = node.targets
@@ -84,11 +84,11 @@ class ObjectNodeTracer:
           targets = [node.target]
         for t in targets:
           if isinstance(t, ast.Name):
-            top_level_vars.append(t.id)
+            self.module_report["objects"]["vars"].append(t.id)
       elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
         func_vars = []
         self.collect_assignments_in_nodes(node.body, [], func_vars)
-        functions[node.name] = {"vars": func_vars}
+        self.module_report["objects"]["functions"][node.name] = {"vars": func_vars}
       elif isinstance(node, ast.ClassDef):
         cls_name = node.name
         cls_vars = []
@@ -112,44 +112,34 @@ class ObjectNodeTracer:
               if isinstance(t, ast.Name):
                 cls_vars.append(t.id)
 
-        classes[cls_name] = {
+        self.module_report["objects"]["classes"][cls_name] = {
           "vars": cls_vars,
           "methods": cls_methods,
         }
 
-    schema = {
-      module: {
-        "imports": imports,
-        "objects": {
-          "vars": top_level_vars,
-          "functions": functions,
-          "classes": classes,
-        },
-      }
-    }
-    return schema
+    return {self._module_name: self.module_report}
 
-class SchemaParser:
-  def __init__(self, schema: dict) -> None:
-    self.schema = schema
+class ReportValidator:
+  """Validate the report generated with the `Report` schema """
+  def __init__(self, report: dict) -> None:
+    self.report = report
     self.__validated_model = None
 
   @property
   def validated_model(self):
     try:
-      self.__validated_model = Report.model_validate(self.schema)
+      self.__validated_model = Report.model_validate(self.report)
     except Exception as ex:
       print(ex)
     return self.__validated_model
 
 if __name__ == "__main__":
-  schema = ObjectNodeTracer().parse_file_to_schema(module_file_path)
-  sp = SchemaParser(schema)
-  sp.validated_model
+  module_file_path = pl.Path(TEST_DIR_PATH, "1.py")
+  report = ObjectNodeTracer(module_file_path).generate_report()
+  ReportValidator(report).validated_model
 
-  out_path = pl.Path(REPORT_DIR_PATH, "test_schema.json")
+  out_path = pl.Path(REPORT_DIR_PATH, module_file_path.name.replace(".py", ".json"))
   with open(out_path, "w") as f:
-    json.dump(schema, f, indent=2)
+    json.dump(report, f, indent=2)
 
-  print(json.dumps(schema, indent=2))
-
+  print(json.dumps(report, indent=2))
