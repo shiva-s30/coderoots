@@ -1,25 +1,25 @@
 from typing import Dict, List
 from pydantic import BaseModel, RootModel
 
-class Function(BaseModel):
+class FunctionSchema(BaseModel):
   vars: List[str]
 
-class Method(BaseModel):
+class MethodSchema(BaseModel):
   vars: List[str]
   attributes: List[str]
 
-class Class(BaseModel):
+class ClassSchema(BaseModel):
   vars: List[str]
-  methods: Dict[str, Method]
+  methods: Dict[str, MethodSchema]
 
-class Object(BaseModel):
+class ObjectSchema(BaseModel):
   vars: List[str]
-  functions: Dict[str, Function]
-  classes: Dict[str, Class]
+  functions: Dict[str, FunctionSchema]
+  classes: Dict[str, ClassSchema]
 
-class Module(BaseModel):
+class ModuleSchema(BaseModel):
   imports: List[str]
-  objects: Object
+  objects: ObjectSchema
 
-class Report(RootModel[Dict[str, Module]]):
+class ReportSchema(RootModel[Dict[str, ModuleSchema]]):
   pass

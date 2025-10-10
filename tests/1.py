@@ -15,3 +15,4 @@ class A:
     pass
 
 print(get_root(5))
+
