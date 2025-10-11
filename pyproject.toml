@@ -10,6 +10,14 @@ requires-python = ">=3.10"
 dependencies = [
     "pydantic>=2.12.0",
 ]
+authors = [
+  {name = "Shiva S", email = "shivasrisailam1999@gmail.com"}
+]
+
+[project.urls]
+Repository = "https://github.com/shiva-s30/coderoots"
+Issues = "https://github.com/shiva-s30/coderoots/issues"
+
 
 [tool.hatch.build.targets.wheel]
 include = ["config/**", "src/**"]
