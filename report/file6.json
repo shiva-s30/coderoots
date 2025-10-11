@@ -1,0 +1,23 @@
+{
+  "file6": {
+    "imports": [
+      "__future__.annotations",
+      "os",
+      "sys",
+      "subprocess",
+      "typing.List"
+    ],
+    "objects": {
+      "vars": [],
+      "functions": {
+        "run_command": {
+          "vars": []
+        },
+        "env_info": {
+          "vars": []
+        }
+      },
+      "classes": {}
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "file8": {
+    "imports": [
+      "__future__.annotations",
+      "functools.lru_cache",
+      "functools.partial",
+      "functools.wraps",
+      "typing.Callable"
+    ],
+    "objects": {
+      "vars": [
+        "double"
+      ],
+      "functions": {
+        "fib": {
+          "vars": []
+        },
+        "retry": {
+          "vars": [
+            "last_exc"
+          ]
+        },
+        "flaky": {
+          "vars": []
+        },
+        "multiply": {
+          "vars": []
+        }
+      },
+      "classes": {
+        "HasCache": {
+          "vars": [],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "_value"
+              ]
+            },
+            "value": {
+              "vars": [],
+              "attributes": []
+            },
+            "cached": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

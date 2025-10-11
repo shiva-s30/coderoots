@@ -2,5 +2,8 @@
     "python.analysis.typeCheckingMode": "standard",
     "python.analysis.autoImportCompletions": true,
     "editor.tabSize": 2,
-    "editor.tabCompletion": "on"
+    "editor.tabCompletion": "on",
+    "python.analysis.exclude": [
+        "${workspaceFolder}/tests/**",
+    ]
 }

@@ -1,0 +1,105 @@
+{
+  "file2": {
+    "imports": [
+      "__future__.annotations",
+      "typing.Any"
+    ],
+    "objects": {
+      "vars": [],
+      "functions": {},
+      "classes": {
+        "Typed": {
+          "vars": [],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "name",
+                "expected_type",
+                "_storage_name"
+              ]
+            },
+            "__get__": {
+              "vars": [],
+              "attributes": []
+            },
+            "__set__": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "LoggingMeta": {
+          "vars": [],
+          "methods": {
+            "__new__": {
+              "vars": [
+                "cls"
+              ],
+              "attributes": [
+                "_created_with_meta"
+              ]
+            }
+          }
+        },
+        "Base": {
+          "vars": [
+            "id"
+          ],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "id"
+              ]
+            },
+            "identify": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "Point": {
+          "vars": [
+            "__slots__",
+            "x",
+            "y"
+          ],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "x",
+                "y"
+              ]
+            },
+            "__add__": {
+              "vars": [],
+              "attributes": []
+            },
+            "__repr__": {
+              "vars": [],
+              "attributes": []
+            },
+            "magnitude": {
+              "vars": [],
+              "attributes": []
+            },
+            "origin": {
+              "vars": [],
+              "attributes": []
+            },
+            "distance": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "Container": {
+          "vars": [],
+          "methods": {}
+        }
+      }
+    }
+  }
+}

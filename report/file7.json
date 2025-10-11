@@ -1,0 +1,87 @@
+{
+  "file7": {
+    "imports": [
+      "__future__.annotations",
+      "enum.Enum",
+      "enum.auto",
+      "typing.Any"
+    ],
+    "objects": {
+      "vars": [],
+      "functions": {
+        "show_mro": {
+          "vars": []
+        }
+      },
+      "classes": {
+        "Color": {
+          "vars": [
+            "RED",
+            "GREEN",
+            "BLUE"
+          ],
+          "methods": {}
+        },
+        "ReprMixin": {
+          "vars": [],
+          "methods": {
+            "__repr__": {
+              "vars": [
+                "attrs"
+              ],
+              "attributes": []
+            }
+          }
+        },
+        "JsonMixin": {
+          "vars": [],
+          "methods": {
+            "to_json": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "Vehicle": {
+          "vars": [],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "make",
+                "year"
+              ]
+            }
+          }
+        },
+        "Flying": {
+          "vars": [],
+          "methods": {
+            "fly": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "Car": {
+          "vars": [],
+          "methods": {
+            "drive": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "FlyingCar": {
+          "vars": [],
+          "methods": {
+            "travel": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

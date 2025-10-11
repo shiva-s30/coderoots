@@ -1,0 +1,96 @@
+{
+  "file3": {
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "dataclasses.field",
+      "typing.NamedTuple",
+      "typing.TypeVar",
+      "typing.Generic",
+      "typing.List",
+      "typing.Iterable",
+      "typing.Protocol",
+      "typing.Optional"
+    ],
+    "objects": {
+      "vars": [
+        "T"
+      ],
+      "functions": {
+        "repeat": {
+          "vars": []
+        },
+        "build_people": {
+          "vars": [
+            "people"
+          ]
+        }
+      },
+      "classes": {
+        "Serializer": {
+          "vars": [],
+          "methods": {
+            "serialize": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "Person": {
+          "vars": [
+            "name",
+            "age",
+            "tags"
+          ],
+          "methods": {
+            "birthday": {
+              "vars": [],
+              "attributes": [
+                "age"
+              ]
+            }
+          }
+        },
+        "PointNT": {
+          "vars": [
+            "x",
+            "y"
+          ],
+          "methods": {}
+        },
+        "Container": {
+          "vars": [],
+          "methods": {
+            "__init__": {
+              "vars": [],
+              "attributes": [
+                "items"
+              ]
+            },
+            "add": {
+              "vars": [],
+              "attributes": []
+            },
+            "extend": {
+              "vars": [],
+              "attributes": []
+            },
+            "first": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        },
+        "PersonSerializer": {
+          "vars": [],
+          "methods": {
+            "serialize": {
+              "vars": [],
+              "attributes": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
