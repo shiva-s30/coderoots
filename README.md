@@ -1,6 +1,8 @@
 # coderoots
 
-# Framework to trace dependency tree for objects in python 
+# TODO: Readme needs update
+# TODO: LICENSE file needs to be added
+# Trace dependency tree for objects in python 
 
 tags: productivity-tool, debugging, development, system design flow, vscode
 
@@ -19,4 +21,3 @@ tags: productivity-tool, debugging, development, system design flow, vscode
 
 * static compiler function - when a module is open, do a quick run to identify all the traces
 * maintain a test directory which contains various open source files and test the output
-

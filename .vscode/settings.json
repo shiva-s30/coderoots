@@ -5,5 +5,8 @@
     "editor.tabCompletion": "on",
     "python.analysis.exclude": [
         "${workspaceFolder}/tests/**",
-    ]
+    ],
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.rulers": [88],
 }

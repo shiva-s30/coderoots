@@ -1,12 +1,17 @@
-import sys
 import ast
 import json
+import typer
 import pathlib as pl
-import typing as t
 
-from config.path import TEST_DIR_PATH, REPORT_DIR_PATH
+from config.path import JSON_REPORT_PATH, MERMAID_REPORT_PATH
 from tracer import ObjectNodeTracer
 from validator import ReportValidator
+from src.json2md import JsontoMermaid
+
+app = typer.Typer(
+  help="Coderoots CLI @ version"
+)  # TODO: provide the version number here
+
 
 class CodeRoots:
   def __init__(self, path) -> None:
@@ -21,31 +26,60 @@ class CodeRoots:
     tree = ast.parse(src, filename=self._module_name)
 
     # parse the module soure code and produce a report
-    ont = ObjectNodeTracer(self.path) 
+    ont = ObjectNodeTracer(self.path)
     ont.parse_tree(tree)
 
     return {self._module_name: ont.module_report}
 
-
-if __name__ == "__main__":
-  file_path = pl.Path(TEST_DIR_PATH, "file.py") # default
-  dir_path: t.Optional[pl.Path] = None # default
-  if sys.argv and len(sys.argv) > 1:
-    if sys.argv[1] == "external":
-      dir_path = pl.Path(TEST_DIR_PATH, "external")
-
-  if dir_path and dir_path.exists():
-    files = [f for f in dir_path.iterdir() if f.is_file()]
+@app.command()
+def run(
+  input_path: pl.Path = typer.Option(
+    None,
+    "-i",
+    "--input-path",
+    exists=True,
+    file_okay=True,
+    dir_okay=True,
+    help="File/Directory path which contains python files",
+  ),
+  # TODO: please add these options
+  # recursive: bool = typer
+  # direction: str = "TD"
+  output_format: str = typer.Option(
+    "json",
+    "-o",
+    "--format-output",
+    help="output format of the parsed py file",
+  ),
+):
+  report: dict = {}
+  if input_path:
+    if pl.Path(input_path).is_dir():
+      files = list(input_path.rglob("*.py"))
+    else:
+      files = [input_path]
   else:
-    files = [file_path]
+    raise Exception("input path not provided")
 
   for file in files:
     report = CodeRoots(file).generate_report()
     rv = ReportValidator(report)
     rv.validated_model
 
-    out_path = pl.Path(REPORT_DIR_PATH, file.name.replace(".py", ".json"))
-    with open(out_path, "w") as f:
+    json_report_path = pl.Path(JSON_REPORT_PATH, file.name.replace(".py", ".json"))
+    with open(json_report_path, "w") as f:
       json.dump(report, f, indent=2)
 
     print(json.dumps(report, indent=2))
+
+    if output_format == "json":
+      return
+    elif output_format == "mermaid":
+      mermaid_report_path = pl.Path(
+        MERMAID_REPORT_PATH, file.name.replace(".py", ".md")
+      )
+      JsontoMermaid().convert(json_report_path, mermaid_report_path, "TD")
+
+
+if __name__ == "__main__":
+  app()
