@@ -5,10 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "coderoots"
 version = "0.0.1"
-description = "Your project description"
+description = "Trace dependency tree for objects in python"
 requires-python = ">=3.10"
 dependencies = [
-    "pydantic>=2.12.0",
+  "pydantic>=2.12.0",
+  "ruff>=0.14.0",
+  "typer>=0.19.2",
 ]
 authors = [
   {name = "Shiva S", email = "shivasrisailam1999@gmail.com"}
@@ -18,6 +20,16 @@ authors = [
 Repository = "https://github.com/shiva-s30/coderoots"
 Issues = "https://github.com/shiva-s30/coderoots/issues"
 
+# TODO: need to run pip install -e . to install it into the environment
+[project.scripts]
+coderoots = "src.main:app"
 
 [tool.hatch.build.targets.wheel]
 include = ["config/**", "src/**"]
+
+# ruff configuration
+# https://docs.astral.sh/ruff/configuration/#configuring-ruff
+
+[tool.ruff]
+line-length = 88
+indent-width = 2
