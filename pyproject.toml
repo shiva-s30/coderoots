@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "coderoots"
-version = "0.0.1"
+dynamic = ["version"]
 description = "Trace dependency tree for objects in python"
 requires-python = ">=3.10"
 dependencies = [
@@ -20,12 +20,14 @@ authors = [
 Repository = "https://github.com/shiva-s30/coderoots"
 Issues = "https://github.com/shiva-s30/coderoots/issues"
 
-# TODO: need to run pip install -e . to install it into the environment
 [project.scripts]
-coderoots = "src.main:app"
+cr = "src.main:app"
 
 [tool.hatch.build.targets.wheel]
 include = ["config/**", "src/**"]
+
+[tool.hatch.version]
+path = "src/__init__.py"
 
 # ruff configuration
 # https://docs.astral.sh/ruff/configuration/#configuring-ruff
