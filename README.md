@@ -30,3 +30,5 @@ ex: `uv run cr`
 * `cr run -i ./tests/file.py -o mermaid` -> Sample command to create the mermaid diagram which renders as a flowchart
 
 Sample report created for a test file can be found in the [report](https://github.com/shiva-s30/coderoots/tree/main/report) directory.
+
+Note: template structure of mermaid diagrams may need some improvements.
