@@ -1,23 +1,19 @@
 # coderoots
 
-# TODO: Readme needs update
-# TODO: LICENSE file needs to be added
-# Trace dependency tree for objects in python 
+## Trace dependency tree for objects in python 
 
-tags: productivity-tool, debugging, development, system design flow, vscode
+tags: productivity-tool, debugging, development, system design flow
 
 * What it does?
 
-  * Generates a tree/graph while hovering on an object in python module
+  * Generates a json report/mermaid diagram for given input file/directory
+    * Mermaid diagrams are created to form a flowchart to visualize the object tree
   * Includes all types of python objects. ex: variables, functions, methods, classes etc.
-  * It can develop a report for module locally which includes a complete traceback
+  * It can develop a report for py scripts locally which includes a complete traceback upto module level
 
-* VSCode integration
+## Usage
 
-  * It needs to work alongside pylance/python extension. The output of the current framework should display a simple tree just below the pylance extension's output
-
-
-# Action Plan
-
-* static compiler function - when a module is open, do a quick run to identify all the traces
-* maintain a test directory which contains various open source files and test the output
+* Clone the repo and run the following commands
+* `$ uv sync` -> Installs the required dependencies in a virtual env and launches the shell
+* `cr --help` -> Refer the coderoots CLI documentation
+* `cr run -i ./tests/file.py -o mermaid` -> Sample command to create the mermaid diagram which renders as a flowchart

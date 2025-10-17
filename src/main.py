@@ -47,9 +47,6 @@ def version():
     typer.echo(__version__)
     raise typer.Exit()
 
-# TODO: please add these options
-  # recursive: bool = typer
-  # direction: str = "TD"
 @app.command()
 def run(
   input_path: pl.Path = typer.Option(None, "-i", "--input-path", exists=True,
@@ -81,9 +78,8 @@ def run(
     if output_format == "json":
       return
     elif output_format == "mermaid":
-      mermaid_report_path = pl.Path(
-        MERMAID_REPORT_PATH, file.name.replace(".py", ".md")
-      )
+      mermaid_report_path = pl.Path(MERMAID_REPORT_PATH, file.name.replace(".py", 
+        ".md"))
       JsontoMermaid().convert(json_report_path, mermaid_report_path, "TD")
 
 
